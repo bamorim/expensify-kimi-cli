@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { api } from "~/trpc/react";
 
 export function OrganizationList() {
@@ -9,7 +10,7 @@ export function OrganizationList() {
     return (
       <div className="w-full max-w-2xl">
         <p className="text-center text-white/70">
-          You haven't created any organizations yet.
+          You haven&apos;t created any organizations yet.
         </p>
       </div>
     );
@@ -20,8 +21,9 @@ export function OrganizationList() {
       <h2 className="mb-4 text-2xl font-bold">Your Organizations</h2>
       <div className="grid gap-4">
         {organizations.map((org) => (
-          <div
+          <Link
             key={org.id}
+            href={`/organizations/${org.id}`}
             className="rounded-lg bg-white/10 p-6 transition hover:bg-white/20"
           >
             <div className="flex items-center justify-between">
@@ -40,7 +42,7 @@ export function OrganizationList() {
                 </span>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { CreateOrganization } from "~/app/_components/create-organization";
 import { OrganizationList } from "~/app/_components/organization-list";
+import { UserInvitations } from "~/app/_components/user-invitations";
 import { auth } from "~/server/auth";
 import { api, HydrateClient } from "~/trpc/server";
 
@@ -27,8 +28,9 @@ export default async function Dashboard() {
     );
   }
 
-  // Prefetch the organization data
+  // Prefetch the organization data and invitations
   void api.organization.list.prefetch();
+  void api.organization.getMyInvitations.prefetch();
 
   return (
     <HydrateClient>
@@ -44,6 +46,7 @@ export default async function Dashboard() {
           </div>
 
           <div className="flex flex-col items-center gap-8">
+            <UserInvitations />
             <OrganizationList />
             <CreateOrganization />
           </div>

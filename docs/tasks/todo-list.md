@@ -14,8 +14,8 @@ This document tracks the development tasks for the expense management applicatio
   - **Estimated**: 3-4 hours
   - **Dependencies**: None (auth already working)
 
-- [ ] **TASK-002**: User Invitations and Organization Membership  
-  - **Status**: Not Started
+- [x] **TASK-002**: User Invitations and Organization Membership  
+  - **Status**: Complete
   - **Priority**: P0
   - **Estimated**: 6-8 hours
   - **Dependencies**: TASK-001

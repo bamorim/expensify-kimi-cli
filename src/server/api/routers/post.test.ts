@@ -3,14 +3,6 @@ import { postRouter } from "./post";
 import { db } from "~/server/db";
 import { faker } from "@faker-js/faker";
 
-// Mock the database to use the transactional testing wrapper
-vi.mock("~/server/db");
-
-// Mock the auth module
-vi.mock("~/server/auth", () => ({
-  auth: vi.fn(),
-}));
-
 describe("PostRouter", () => {
   beforeEach(() => {
     vi.clearAllMocks();
