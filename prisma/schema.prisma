@@ -80,6 +80,7 @@ model Organization {
 
     memberships OrganizationMembership[]
     invitations OrganizationInvitation[]
+    expenseCategories ExpenseCategory[]
 
     @@index([name])
 }
@@ -121,6 +122,22 @@ model OrganizationInvitation {
     @@index([organizationId])
     @@index([token])
     @@index([status])
+}
+
+model ExpenseCategory {
+    id             String   @id @default(cuid())
+    name           String
+    description    String?
+    organizationId String
+    isActive       Boolean  @default(true)
+    createdAt      DateTime @default(now())
+    updatedAt      DateTime @updatedAt
+
+    organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+    @@unique([name, organizationId])
+    @@index([organizationId])
+    @@index([isActive])
 }
 
 enum MembershipRole {

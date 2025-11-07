@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 
 import { OrganizationInvitations } from "~/app/_components/organization-invitations";
+import { ExpenseCategories } from "~/app/_components/expense-categories";
 import { auth } from "~/server/auth";
 import { api, HydrateClient } from "~/trpc/server";
 
@@ -43,6 +44,9 @@ export default async function OrganizationDetailPage(props: OrganizationDetailPa
 
   // Prefetch invitations for this organization
   void api.organization.listInvitations.prefetch({ organizationId: params.orgId });
+
+  // Prefetch expense categories for this organization
+  void api.expenseCategories.list.prefetch({ organizationId: params.orgId });
 
   return (
     <HydrateClient>
@@ -93,6 +97,14 @@ export default async function OrganizationDetailPage(props: OrganizationDetailPa
                 <OrganizationInvitations
                   organizationId={organization.id}
                   organizationName={organization.name}
+                />
+              </div>
+
+              {/* Expense Categories Section */}
+              <div className="rounded-lg bg-white/10 p-8">
+                <ExpenseCategories
+                  organizationId={organization.id}
+                  userRole={organization.userRole}
                 />
               </div>
 

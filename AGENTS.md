@@ -180,6 +180,7 @@ When making architectural decisions:
 # Testing Guidelines
 
 - There's no need to mock database calls. We do have a transactional testing setup. Just insert to the database as usual. Check `src/server/api/routers/organization.test.ts` for an example.
+- After you make changes to the database, be sure to run `pnpm test:reset` to sync the migrations to the test database
 
 # Process Guidelines
 
