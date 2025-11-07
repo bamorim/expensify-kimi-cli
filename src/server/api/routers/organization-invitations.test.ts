@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { organizationRouter } from "./organization";
 import { db } from "~/server/db";
 import { faker } from "@faker-js/faker";
+import type { User, Organization } from "@prisma/client";
 
 // Mock the email service
 vi.mock("~/server/email", () => ({
@@ -10,9 +11,9 @@ vi.mock("~/server/email", () => ({
 }));
 
 describe("Organization Invitations", () => {
-  let adminUser: any;
-  let regularUser: any;
-  let testOrganization: any;
+  let adminUser: User;
+  let regularUser: User;
+  let testOrganization: Organization;
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -127,7 +128,7 @@ describe("Organization Invitations", () => {
       await expect(
         caller.inviteUser({
           organizationId: testOrganization.id,
-          email: regularUser.email,
+          email: regularUser.email!,
           role: "MEMBER",
         })
       ).rejects.toThrow("User is already a member of this organization");
@@ -170,7 +171,7 @@ describe("Organization Invitations", () => {
       // Create invitation first
       const invitation = await db.organizationInvitation.create({
         data: {
-          email: regularUser.email,
+          email: regularUser.email!,
           organizationId: testOrganization.id,
           role: "MEMBER",
           invitedById: adminUser.id,
@@ -244,7 +245,7 @@ describe("Organization Invitations", () => {
       // Create expired invitation
       const invitation = await db.organizationInvitation.create({
         data: {
-          email: regularUser.email,
+          email: regularUser.email!,
           organizationId: testOrganization.id,
           role: "MEMBER",
           invitedById: adminUser.id,
@@ -387,9 +388,9 @@ describe("Organization Invitations", () => {
       });
 
       // Create invitations for regular user from different organizations
-      const invitation1 = await db.organizationInvitation.create({
+      await db.organizationInvitation.create({
         data: {
-          email: regularUser.email,
+          email: regularUser.email!,
           organizationId: testOrganization.id,
           role: "MEMBER",
           invitedById: adminUser.id,
@@ -397,9 +398,9 @@ describe("Organization Invitations", () => {
         },
       });
 
-      const invitation2 = await db.organizationInvitation.create({
+      await db.organizationInvitation.create({
         data: {
-          email: regularUser.email,
+          email: regularUser.email!,
           organizationId: secondOrganization.id,
           role: "ADMIN",
           invitedById: adminUser.id,
